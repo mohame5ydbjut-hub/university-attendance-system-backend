@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: benha-attendance-demo-api
+    runtime: python
+    buildCommand: pip install -e .
+    startCommand: python scripts/prepare_demo.py && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: benha-attendance-demo-db
+          property: connectionString
+      - key: DEMO_MODE
+        value: "true"
+      - key: SECRET_KEY
+        sync: false
+      - key: JWT_SECRET_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+
+databases:
+  - name: benha-attendance-demo-db
+    databaseName: attendance_demo
+    user: attendance_demo
