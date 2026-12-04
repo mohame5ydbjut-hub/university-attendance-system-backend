@@ -1,6 +1,7 @@
 services:
   - type: web
     name: benha-attendance-demo-api
+    plan: free
     runtime: python
     buildCommand: pip install -e .
     startCommand: python scripts/prepare_demo.py && uvicorn app.main:app --host 0.0.0.0 --port $PORT
@@ -21,5 +22,6 @@ services:
 
 databases:
   - name: benha-attendance-demo-db
+    plan: free
     databaseName: attendance_demo
     user: attendance_demo
