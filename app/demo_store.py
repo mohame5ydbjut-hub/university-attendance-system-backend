@@ -58,6 +58,10 @@ def get_engine() -> Engine:
     kwargs = {"pool_pre_ping": True}
     if settings.database_url.startswith("sqlite"):
         kwargs["connect_args"] = {"check_same_thread": False}
+    else:
+        # Do not let a temporarily unavailable hosted database block the
+        # application process forever during Render's health check.
+        kwargs["connect_args"] = {"connect_timeout": 10}
     return create_engine(settings.database_url, **kwargs)
 
 
